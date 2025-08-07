@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Pruebas Automatizadas - Crear Usuario</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 20px; text-align: center; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .summary-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .summary-card h3 { margin: 0 0 10px 0; font-size: 2em; }
+        .pass { color: #28a745; } .fail { color: #dc3545; } .total { color: #6c757d; }
+        .results { background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
+        .results-header { background: #343a40; color: white; padding: 20px; font-size: 1.2em; font-weight: bold; }
+        .test-step { border-bottom: 1px solid #eee; padding: 20px; } .test-step:last-child { border-bottom: none; }
+        .step-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .step-title { font-weight: bold; font-size: 1.1em; }
+        .status-badge { padding: 5px 15px; border-radius: 20px; color: white; font-weight: bold; font-size: 0.9em; }
+        .status-pass { background-color: #28a745; } .status-fail { background-color: #dc3545; }
+        .step-message { color: #666; margin-bottom: 10px; }
+        .timestamp { color: #999; font-size: 0.9em; }
+        .screenshot { margin-top: 15px; }
+        .screenshot img { max-width: 300px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.2s; }
+        .screenshot img:hover { transform: scale(1.05); }
+        .metadata { background: #f8f9fa; padding: 20px; border-radius: 0 0 10px 10px; border-top: 1px solid #eee; }
+        .metadata-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .metadata-item { display: flex; justify-content: space-between; }
+        .metadata-label { font-weight: bold; color: #495057; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); }
+        .modal-content { margin: auto; display: block; width: 80%; max-width: 1200px; margin-top: 50px; }
+        .close { position: absolute; top: 15px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; }
+        .close:hover { color: #bbb; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 Reporte de Pruebas Automatizadas</h1>
+        <h2>Creación de Usuario - Formulario Web</h2>
+        <p>URL: http://localhost:3000/dashboard.html</p>
+    </div>
+
+    <div class="summary">
+        <div class="summary-card"><h3 class="total">6</h3><p>Total de Pasos</p></div>
+        <div class="summary-card"><h3 class="pass">6</h3><p>Exitosos ✅</p></div>
+        <div class="summary-card"><h3 class="fail">0</h3><p>Fallidos ❌</p></div>
+        <div class="summary-card"><h3 class="total">100%</h3><p>Tasa de Éxito</p></div>
+    </div>
+
+    <div class="results">
+        <div class="results-header">📋 Detalles de la Ejecución</div>
+        
+        <div class="test-step">
+            <div class="step-header">
+                <div class="step-title">1. Inicio</div>
+                <div class="status-badge status-pass">PASS</div>
+            </div>
+            <div class="step-message">Página de dashboard cargada correctamente</div>
+            <div class="timestamp">🕒 7/8/2025, 11:55:59</div>
+            
+            <div class="screenshot">
+                <img src="../screenshots-agregar-libro/inicio_pagina_dashboard_2025-08-07T15-55-59.png" alt="Captura Inicio" onclick="openModal(this.src)">
+                <p><small>📸 Clic para ampliar la imagen</small></p>
+            </div>
+        </div>
+        <div class="test-step">
+            <div class="step-header">
+                <div class="step-title">2. Abrir Modal</div>
+                <div class="status-badge status-pass">PASS</div>
+            </div>
+            <div class="step-message">Modal de agregar libro abierto correctamente</div>
+            <div class="timestamp">🕒 7/8/2025, 11:55:59</div>
+            
+            <div class="screenshot">
+                <img src="../screenshots-agregar-libro/abrir_modal_modal_agregar_libro_2025-08-07T15-55-59.png" alt="Captura Abrir Modal" onclick="openModal(this.src)">
+                <p><small>📸 Clic para ampliar la imagen</small></p>
+            </div>
+        </div>
+        <div class="test-step">
+            <div class="step-header">
+                <div class="step-title">3. Llenar Formulario</div>
+                <div class="status-badge status-pass">PASS</div>
+            </div>
+            <div class="step-message">Formulario de libro llenado correctamente</div>
+            <div class="timestamp">🕒 7/8/2025, 11:56:00</div>
+            
+            <div class="screenshot">
+                <img src="../screenshots-agregar-libro/formulario_llenado_datos_libro_ingresados_2025-08-07T15-56-00.png" alt="Captura Llenar Formulario" onclick="openModal(this.src)">
+                <p><small>📸 Clic para ampliar la imagen</small></p>
+            </div>
+        </div>
+        <div class="test-step">
+            <div class="step-header">
+                <div class="step-title">4. Enviar Formulario</div>
+                <div class="status-badge status-pass">PASS</div>
+            </div>
+            <div class="step-message">Botón de guardar presionado</div>
+            <div class="timestamp">🕒 7/8/2025, 11:56:00</div>
+            
+            <div class="screenshot">
+                <img src="../screenshots-agregar-libro/formulario_enviado_boton_presionado_2025-08-07T15-56-00.png" alt="Captura Enviar Formulario" onclick="openModal(this.src)">
+                <p><small>📸 Clic para ampliar la imagen</small></p>
+            </div>
+        </div>
+        <div class="test-step">
+            <div class="step-header">
+                <div class="step-title">5. Mensaje de Éxito</div>
+                <div class="status-badge status-pass">PASS</div>
+            </div>
+            <div class="step-message">Mensaje de éxito mostrado: "Libro añadido correctamente"</div>
+            <div class="timestamp">🕒 7/8/2025, 11:56:00</div>
+            
+            <div class="screenshot">
+                <img src="../screenshots-agregar-libro/mensaje_exito_libro_agregado_mensaje_2025-08-07T15-56-00.png" alt="Captura Mensaje de Éxito" onclick="openModal(this.src)">
+                <p><small>📸 Clic para ampliar la imagen</small></p>
+            </div>
+        </div>
+        <div class="test-step">
+            <div class="step-header">
+                <div class="step-title">6. Resultado Final</div>
+                <div class="status-badge status-pass">PASS</div>
+            </div>
+            <div class="step-message">Libro agregado exitosamente - Mensaje de éxito confirmado</div>
+            <div class="timestamp">🕒 7/8/2025, 11:56:00</div>
+            
+        </div>
+        
+        <div class="metadata">
+            <h3>📊 Información de la Ejecución</h3>
+            <div class="metadata-grid">
+                <div class="metadata-item"><span class="metadata-label">Fecha de Inicio:</span><span>7/8/2025, 11:55:56</span></div>
+                <div class="metadata-item"><span class="metadata-label">Fecha de Fin:</span><span>7/8/2025, 11:56:00</span></div>
+                <div class="metadata-item"><span class="metadata-label">Duración:</span><span>3.83 segundos</span></div>
+                <div class="metadata-item"><span class="metadata-label">Navegador:</span><span>Google Chrome</span></div>
+                <div class="metadata-item"><span class="metadata-label">URL Base:</span><span>http://localhost:3000/dashboard.html</span></div>
+                <div class="metadata-item"><span class="metadata-label">Estado General:</span><span class="pass">✅ EXITOSO</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        function openModal(src) {
+            document.getElementById('imageModal').style.display = 'block';
+            document.getElementById('modalImage').src = src;
+        }
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') { closeModal(); }
+        });
+        document.getElementById('imageModal').addEventListener('click', function(event) {
+            if (event.target === this) { closeModal(); }
+        });
+    </script>
+</body>
+</html>
